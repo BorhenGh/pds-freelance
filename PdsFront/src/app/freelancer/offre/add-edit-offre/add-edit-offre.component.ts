@@ -11,6 +11,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ProductImages } from 'src/app/models/product-images';
 import { DomSanitizer } from "@angular/platform-browser";
 import { ActivatedRoute } from '@angular/router';
+import { NatureTravailEnum } from 'src/app/models/NatureTravail';
+import { ExperienceEnum } from 'src/app/models/Experience';
 
 
 @Component({
@@ -22,7 +24,8 @@ export class AddEditOffreComponent implements OnInit{
   
   domaineExpertiseOptions = Object.values(DomaineExpertise);
   technologieOptions = Object.values(Technologie);
-
+  naturedetravailOptions= Object.values(NatureTravailEnum);
+  experienceOptions= Object.values(ExperienceEnum);
   selectedFile!: File;
 
 
@@ -54,8 +57,10 @@ export class AddEditOffreComponent implements OnInit{
     description: new FormControl("", Validators.required),
     freelancer: new FormControl({ id: this.id_user }, Validators.required as any as ValidatorFn),
     technologie: new FormControl("", Validators.required),
-    domaineExpertise: new FormControl("", Validators.required)
-    
+    domaineExpertise: new FormControl("", Validators.required),
+    experience: new FormControl("",Validators.required),
+    natureDuTravail: new FormControl("",Validators.required),
+    postDate: new FormControl()
   });
   ngOnInit(): void {
     const userData = localStorage.getItem('user');
@@ -112,7 +117,7 @@ export class AddEditOffreComponent implements OnInit{
   addOffre(): void {
    
       const offerData = this.Reactiveform.value;
-
+      offerData.postDate = new Date();
       // Call the service method to add the offer
       this.offreService.addOffer(offerData, this.imageFiles)
         .subscribe(response => {

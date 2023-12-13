@@ -51,6 +51,26 @@
             </mat-form-field>
         </div>
         <div class="form-field">
+            <mat-form-field>
+                <mat-label>Experience</mat-label>
+                <mat-select formControlName="experience" required>
+                    <mat-option *ngFor="let option of experienceOptions" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="form-field">
+            <mat-form-field>
+                <mat-label>Nature de travail</mat-label>
+                <mat-select formControlName="natureDuTravail" required>
+                    <mat-option *ngFor="let option of naturedetravailOptions" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="form-field">
             <mat-label></mat-label>
             <input type="file" (change)=" onFileSelectedd($event)" accept="image/*">
         </div>
