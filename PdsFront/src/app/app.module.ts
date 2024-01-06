@@ -54,6 +54,8 @@ import { CreateIssueDialogComponent } from './entreprise/create-issue-dialog/cre
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MesprojetsComponent } from './freelancer/mesprojets/mesprojets.component';
 import { TicketDetailsComponent } from './freelancer/ticket-details/ticket-details.component';
+import { ProfileFreelancerComponent } from './freelancer/profile-freelancer/profile-freelancer.component';
+import { ProfileEntrepriseComponent } from './entreprise/profile-entreprise/profile-entreprise.component';
 
 @NgModule({
   declarations: [
@@ -82,7 +84,9 @@ import { TicketDetailsComponent } from './freelancer/ticket-details/ticket-detai
     SuiviProjetComponent,
     CreateIssueDialogComponent,
     MesprojetsComponent,
-    TicketDetailsComponent
+    TicketDetailsComponent,
+    ProfileFreelancerComponent,
+    ProfileEntrepriseComponent
   ],
   imports: [
     NgxChartsModule,

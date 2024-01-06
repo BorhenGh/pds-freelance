@@ -17,8 +17,12 @@ import { ChatFComponent } from './freelancer/chat-f/chat-f.component';
 import { SuiviOffreComponent } from './freelancer/suivi-offre/suivi-offre.component';
 import { SuiviProjetComponent } from './entreprise/suivi-projet/suivi-projet.component';
 import { MesprojetsComponent } from './freelancer/mesprojets/mesprojets.component';
+import { ProfileEntrepriseComponent } from './entreprise/profile-entreprise/profile-entreprise.component';
+import { ProfileFreelancerComponent } from './freelancer/profile-freelancer/profile-freelancer.component';
 
 const routes: Routes = [
+  { path: 'freelancer/profile', component: ProfileFreelancerComponent},
+  { path: 'entreprise/profile', component: ProfileEntrepriseComponent},
   { path: 'freelancer/home', component: FreelancerHomeComponent},
   { path: 'entreprise/home', component: EntrepriseComponent },
   { path: 'freelancer/offre', component: OffreComponent },
