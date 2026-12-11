@@ -13,6 +13,8 @@ import { WebSocketService } from 'src/app/services/websocket.service';
   styleUrls: ['./chat-f.component.scss']
 })
 export class ChatFComponent implements OnInit, OnDestroy ,AfterViewInit {
+  me: any; // logged-in user shown in the chat sidebar
+
   newMessage: string = '';
   showLoader: boolean = false;
   loggedInUser: User | null = null;
@@ -66,6 +68,7 @@ export class ChatFComponent implements OnInit, OnDestroy ,AfterViewInit {
     if (userData) {
       const user = JSON.parse(userData);
       this.id_user = user.id;
+      this.me = user;
       this.loadUsers();
 
     }

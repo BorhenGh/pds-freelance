@@ -1,3 +1,4 @@
+import { label } from 'src/app/models/labels';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -15,6 +16,7 @@ import * as alertifyjs from 'alertifyjs';
   styleUrls: ['./offre.component.scss']
 })
 export class OffreComponent implements OnInit{
+  readonly label = label;
   id_user!: number;
   ngOnInit(): void {
    

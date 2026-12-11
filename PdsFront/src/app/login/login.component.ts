@@ -7,6 +7,7 @@ import { LoginRequest } from '../models/login-request';
 import { AuthService } from '../services/auth.service';
 import { RegisterRequest } from '../models/register-request';
 import { Role } from '../models/role';
+import { environment } from 'src/environments/environment';
 import { User } from '../models/user';
 import { Country } from '../models/country';
 
@@ -30,7 +31,8 @@ export class LoginComponent implements OnInit{
   };
   countries = Object.values(Country);
   DataResponse :any;
-  loginRequest: LoginRequest = { email: '', password: '' };
+  readonly demo = environment.demo;
+  loginRequest: LoginRequest = environment.demo ? { email: 'freelance@demo.tn', password: 'demo1234' } : { email: '', password: '' };
   email!: string;
   constructor(private http: HttpClient, private jwtHelper: JwtHelperService ,  
     private routes:Router,private authService: AuthService, private snackBar: MatSnackBar) {}

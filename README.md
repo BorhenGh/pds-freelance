@@ -1,21 +1,38 @@
-Application Gestion freelances (Backend Spring Boot)
+# Plateforme freelances (PDS)
 
-This project was generated with Angular CLI version 15.0.4.
+Plateforme qui met en relation des freelances et des entreprises : offres de freelances, projets d'entreprises, candidatures, chat en temps réel (WebSocket) et suivi des tâches.
 
-Development server
-Run ng serve for a dev server. Navigate to http://localhost:4200/. The application will automatically reload if you change any of the source files.
+Projet universitaire réalisé à trois (SESAME, 2023-2024).
 
-Code scaffolding
-Run ng generate component component-name to generate a new component. You can also use ng generate directive|pipe|service|class|guard|interface|enum|module.
+- **Démo en ligne** (données fictives, sans serveur) : https://portoflioborhen.vercel.app/demos/pds-freelance/
+- Comptes de démo : `freelance@demo.tn` ou `entreprise@demo.tn`, mot de passe `demo1234`.
 
-Build
-Run ng build to build the project. The build artifacts will be stored in the dist/ directory.
+## Équipe
 
-Running unit tests
-Run ng test to execute the unit tests via Karma.
+- Youssef Mazlout
+- Mohamed Ali Ben Mariem
+- Borhen Ghrairi : recherche d'offres, page détail, ajout et modification des offres et projets
 
-Running end-to-end tests
-Run ng e2e to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Ce dépôt réunit l'historique des dépôts d'origine [Youssef0409/PdsFront](https://github.com/Youssef0409/PdsFront) (front, nov.-déc. 2023) et [Youssef0409/PDS-Projet](https://github.com/Youssef0409/PDS-Projet) (front + back + Docker/Jenkins, janv. 2024), avec les commits et les dates d'origine.
 
-Further help
-To get more help on the Angular CLI use ng help or go check out the Angular CLI Overview and Command Reference page.
+## Structure
+
+| Dossier | Contenu |
+|---|---|
+| `PdsFront/` | Angular 15, Angular Material, STOMP/WebSocket, JWT |
+| `PdsBackend/` | Spring Boot, Spring Security + JWT, JPA/MySQL, WebSocket |
+| `docker-compose.yaml`, `Jenkinsfile` | MySQL + backend + front en conteneurs, pipeline CI |
+
+## Lancer en local
+
+```bash
+# Backend (MySQL sur localhost:3306)
+cd PdsBackend && ./mvnw spring-boot:run
+
+# Front (http://localhost:4200)
+cd PdsFront && npm install --legacy-peer-deps && npx ng serve
+```
+
+## Build de démo statique
+
+`ng build --configuration demo` produit une version sans backend : un intercepteur HTTP (`src/app/demo/`) répond aux appels de l'API avec des données fictives gardées dans le navigateur, et le chat passe par un faux service STOMP.

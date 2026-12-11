@@ -31,7 +31,7 @@
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="/../assets/img/logo/logo.png" alt="">
+                    <img src="assets/img/brand/logo.svg" style="height:46px;width:auto" alt="">
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
                         <div class="col-lg-3 col-md-2">
                             <!-- Logo -->
                             <div class="logo">
-                                <a href="index.html"><img src="/../assets/img/logo/logo.png" alt=""></a>
+                                <a routerLink="/home"><img src="assets/img/brand/logo.svg" style="height:46px;width:auto" alt="Plateforme Freelances"></a>
                             </div>  
                         </div>
                         <div class="col-lg-9 col-md-9">
@@ -55,18 +55,8 @@
                                 <div class="main-menu">
                                     <nav class="d-none d-lg-block">
                                         <ul id="navigation">
-                                            <li><a [routerLink]="['/home']">Home</a></li>
-                                            <li><a [routerLink]="['/findJob']">Find a Jobs </a></li>
-                                            <li><a [routerLink]="['/home']">About</a></li>
-                                            <li><a href="#">Page</a>
-                                                <ul class="submenu">
-                                                    <li><a href="blog.html">Blog</a></li>
-                                                    <li><a href="single-blog.html">Blog Details</a></li>
-                                                    <li><a href="elements.html">Elements</a></li>
-                                                    <li><a href="job_details.html">job Details</a></li>
-                                                </ul>
-                                            </li>
-                                            <li><a href="contact.html">Contact</a></li>
+                                            <li><a [routerLink]="['/home']">Accueil</a></li>
+                                            <li><a [routerLink]="['/findJob']">Offres</a></li>
                                         </ul>
                                     </nav>
                                 </div>          
@@ -74,14 +64,14 @@
                                 <div class="header-btn d-none f-right d-lg-block">
                                     <!-- If user is not logged in -->
                                     <ng-container *ngIf="!isLoggedIn(); else loggedInButtons">
-                                      <a routerLink="/login" class="btn head-btn1">Register</a>
-                                      <a routerLink="/login" class="btn head-btn2">Login</a>
+                                      <a routerLink="/login" class="btn head-btn1">Inscription</a>
+                                      <a routerLink="/login" class="btn head-btn2">Connexion</a>
                                     </ng-container>
                                   
                                     <!-- If user is logged in -->
                                     <ng-template #loggedInButtons>
-                                      <a style="color: white;"  (click)="Dashboard()" class="btn head-btn1">Dashboard</a>
-                                      <a (click)="logout()" routerLink="/login" class="btn head-btn2">Logout</a>
+                                      <a style="color: white;"  (click)="Dashboard()" class="btn head-btn1">Tableau de bord</a>
+                                      <a (click)="logout()" routerLink="/login" class="btn head-btn2">Déconnexion</a>
                                     </ng-template>
                                   </div>
                             </div>

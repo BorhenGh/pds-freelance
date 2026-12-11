@@ -1,3 +1,4 @@
+import { label } from '../models/labels';
 import { Component, OnInit } from '@angular/core';
 import { DemandeRecrutementService } from '../services/demande-offre.service';
 import { DemandeRecrutement } from '../models/demande-recrutement';
@@ -15,6 +16,8 @@ import { ProjetService } from '../services/projet.service';
   styleUrls: ['./job-details.component.scss']
 })
 export class JobDetailsComponent implements OnInit{
+  readonly label = label; // enum value -> French label in the template
+
   id_user: any;
   role: any;
  
@@ -95,7 +98,7 @@ fetchProjetDetails(id: number): void {
     };
 
     if (this.type == 'offre'){
-      if(this.role == "Entreprise"){
+      if(this.role == "ENTREPRISE"){
     this.demandeRecrutementService.createDemandeRecrutement(newDemandeRecrutement)
       .subscribe(
         (createdDemandeRecrutement) => {

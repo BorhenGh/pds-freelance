@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { environment } from 'src/environments/environment';
 import { AccueilComponent } from './accueil/accueil.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FindJobComponent } from './find-job/find-job.component';
@@ -49,7 +50,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [    RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' }),
+  imports: [    RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled', useHash: environment.demo }), // demo: hash URLs, no server rewrites
 ],
   exports: [RouterModule]
 })

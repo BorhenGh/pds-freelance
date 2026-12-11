@@ -47,6 +47,9 @@ import { Navbar1Component } from './navbar1/navbar1.component';
 import { FreelancerHomeComponent } from './freelancer/freelancer-home/freelancer-home.component';
 import { ChatComponent } from './entreprise/chat/chat.component';
 import { StompConfig, StompService } from '@stomp/ng2-stompjs';
+import { environment } from 'src/environments/environment';
+import { DemoBackendInterceptor } from './demo/demo-backend.interceptor';
+import { DemoStompService } from './demo/demo-stomp.service';
 import { ChatFComponent } from './freelancer/chat-f/chat-f.component';
 import { SuiviOffreComponent } from './freelancer/suivi-offre/suivi-offre.component';
 import { SuiviProjetComponent } from './entreprise/suivi-projet/suivi-projet.component';
@@ -131,13 +134,15 @@ import { ProfileEntrepriseComponent } from './entreprise/profile-entreprise/prof
   ],
 
   providers: [
+    // demo build: fake backend first (answers before the token interceptor), local chat instead of the WebSocket
+    ...(environment.demo ? [{ provide: HTTP_INTERCEPTORS, useClass: DemoBackendInterceptor, multi: true }] : []),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptorService,
       multi: true,
     },
 
-    StompService,
+    environment.demo ? { provide: StompService, useClass: DemoStompService } : StompService,
     {
       provide: StompConfig,
       useValue: {

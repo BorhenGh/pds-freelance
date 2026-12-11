@@ -1,3 +1,4 @@
+import { label } from '../models/labels';
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { HttpClient } from '@angular/common/http';
@@ -13,6 +14,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./accueil.component.scss']
 })
 export class AccueilComponent implements OnInit{
+  readonly label = label; // enum value -> French label in the template
+
   constructor(private router : Router,private http: HttpClient, private jwtHelper: JwtHelperService,private authService:AuthService,private offreService:OffreService) {}
   offres: Offre[] | undefined;
   ngOnInit(): void {
@@ -61,7 +64,7 @@ export class AccueilComponent implements OnInit{
 
 
   DetailsPage(id: number): void {
-    this.router.navigate(['/jobDetails', id]);
+    this.router.navigate(['/jobDetails', id, 'offre']);
   }
 
 

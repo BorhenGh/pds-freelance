@@ -32,12 +32,12 @@
 
     <!-- Hero Area Start-->
     <div class="slider-area "  >
-    <div class="single-slider section-overly slider-height2 d-flex align-items-center" [style.background]="'url(/../assets/img/hero/about.jpg)'">
+    <div class="single-slider section-overly slider-height2 d-flex align-items-center" [style.background]="'url(assets/img/hero/about.jpg) center / cover no-repeat'">
         <div class="container">
             <div class="row">
                 <div class="col-xl-12">
                     <div class="hero-cap text-center">
-                        <h2>UI/UX Designer</h2>
+                        <h2>{{ type === 'projet' ? projetDetails?.titre : 'Offre de ' + (offreDetails?.freelancer?.firstname || 'freelance') }}</h2>
                     </div>
                 </div>
             </div>
@@ -54,8 +54,8 @@
                     <!-- job single -->
                     <div class="single-job-items mb-50" *ngIf="type === 'projet'">
                         <div class="job-items">
-                            <div class="company-img company-img-details" *ngFor="let image of projetDetails.productImages" >
-                                <a href="#"
+                            <div class="company-img company-img-details" *ngFor="let image of projetDetails?.productImages" >
+                                <a
                                 ><img
                                   [src]="
                                     'data:' +
@@ -70,15 +70,15 @@
                             </div>
                             
                             <div class="job-tittle">
-                                <a href="#">
+                                <a>
                                     <h4><mat-icon>work</mat-icon> {{ projetDetails?.titre }}</h4>
                                 </a>
                                 <ul>
-                                    <li><mat-icon>code</mat-icon> {{ projetDetails?.technologie }}</li>
+                                    <li><mat-icon>code</mat-icon> {{ label(projetDetails?.technologie) }}</li>
                                     <li><mat-icon>description</mat-icon> {{ projetDetails?.description }}</li>
-                                    <li><mat-icon>category</mat-icon> {{ projetDetails?.domaineExpertise }}</li>
+                                    <li><mat-icon>category</mat-icon> {{ label(projetDetails?.domaineExpertise) }}</li>
                                     <li><mat-icon>location_on</mat-icon> {{ projetDetails?.place }}</li>
-                                    <li><mat-icon>attach_money</mat-icon> {{ projetDetails?.statusProjet ? '$' + projetDetails?.budget : '' }} - {{ projetDetails?.duree ? '$' + projetDetails?.duree : '' }}</li>
+                                    <li><mat-icon>attach_money</mat-icon> {{ projetDetails?.budget }} $ · {{ projetDetails?.duree }} mois</li>
                                 </ul>
                             </div>
                         </div>
@@ -87,8 +87,8 @@
 
                         <div class="single-job-items mb-50" *ngIf="type === 'offre'">
                             <div class="job-items">
-                                <div class="company-img company-img-details" *ngFor="let image of offreDetails.productImagess" >
-                                    <a href="#"
+                                <div class="company-img company-img-details" *ngFor="let image of offreDetails?.productImagess" >
+                                    <a
                                     ><img
                                       [src]="
                                         'data:' +
@@ -105,15 +105,15 @@
                                 </div>
                                 
                                 <div class="job-tittle">
-                                    <a href="#" class="offer-link">
+                                    <a class="offer-link">
                                         <h4 class="description"> <mat-icon>description</mat-icon> {{ offreDetails?.description }}</h4>
                                     </a>
                                     <ul class="offer-details">
-                                        <li class="freelancer-name"><mat-icon>person</mat-icon> {{ offreDetails?.freelancer?.firstname }}</li>
-                                        <li class="domaine-expertise"><mat-icon>category</mat-icon> {{ offreDetails?.domaineExpertise }}</li>
-                                        <li class="technologie"><mat-icon>developer_board</mat-icon> {{ offreDetails?.technologie }}</li>
+                                        <li class="freelancer-name"><mat-icon>person</mat-icon> {{ offreDetails?.freelancer?.firstname }} {{ offreDetails?.freelancer?.lastname }}</li>
+                                        <li class="domaine-expertise"><mat-icon>category</mat-icon> {{ label(offreDetails?.domaineExpertise) }}</li>
+                                        <li class="technologie"><mat-icon>developer_board</mat-icon> {{ label(offreDetails?.technologie) }}</li>
                                         <li class="budget-duree">
-                                            <mat-icon>attach_money</mat-icon> {{ offreDetails?.prix_heure ? '$' + offreDetails?.prix_heure : '' }} - 
+                                            <mat-icon>attach_money</mat-icon> {{ offreDetails?.prix_heure }} $/h
                 
                                         </li>
                                     </ul>
@@ -130,40 +130,23 @@
                       <!-- job single End -->
                    
                     <div class="job-post-details">
-                        <div class="post-details1 mb-50">
-                            <!-- Small Section Tittle -->
-                            <div class="small-section-tittle">
-                                <h4>Job Description</h4>
-                            </div>
-                            <p>It is a long established fact that a reader will beff distracted by vbthe creadable content of a page when looking at its layout. The pointf of using Lorem Ipsum is that it has ahf mcore or-lgess normal distribution of letters, as opposed to using, Content here content here making it look like readable.</p>
-                        </div>
-                        <div class="post-details2  mb-50">
-                             <!-- Small Section Tittle -->
-                            <div class="small-section-tittle">
-                                <h4>Required Knowledge, Skills, and Abilities</h4>
-                            </div>
-                           <ul>
-                               <li>System Software Development</li>
-                               <li>Mobile Applicationin iOS/Android/Tizen or other platform</li>
-                               <li>Research and code , libraries, APIs and frameworks</li>
-                               <li>Strong knowledge on software development life cycle</li>
-                               <li>Strong problem solving and debugging skills</li>
-                           </ul>
-                        </div>
-                        <div class="post-details2  mb-50">
-                             <!-- Small Section Tittle -->
-                            <div class="small-section-tittle">
-                                <h4>Education + Experience</h4>
-                            </div>
-                           <ul>
-                               <li>3 or more years of professional design experience</li>
-                               <li>Direct response email experience</li>
-                               <li>Ecommerce website design experience</li>
-                               <li>Familiarity with mobile and web apps preferred</li>
-                               <li>Experience using Invision a plus</li>
-                           </ul>
-                        </div>
-                    </div>
+    <div class="post-details1 mb-50">
+        <div class="small-section-tittle">
+            <h4>Description</h4>
+        </div>
+        <p>{{ type === 'projet' ? projetDetails?.description : offreDetails?.description }}</p>
+    </div>
+    <div class="post-details2  mb-50">
+        <div class="small-section-tittle">
+            <h4>Profil recherché</h4>
+        </div>
+       <ul>
+           <li>Domaine : {{ label(type === 'projet' ? projetDetails?.domaineExpertise : offreDetails?.domaineExpertise) }}</li>
+           <li>Technologie : {{ label(type === 'projet' ? projetDetails?.technologie : offreDetails?.technologie) }}</li>
+           <li>Expérience : {{ label(type === 'projet' ? projetDetails?.experience : offreDetails?.experience) }}</li>
+       </ul>
+    </div>
+</div>
 
                 </div>
                 <!-- Right Content -->
@@ -171,31 +154,29 @@
                     <div class="post-details3  mb-50">
                         <!-- Small Section Tittle -->
                        <div class="small-section-tittle">
-                           <h4>Job Overview</h4>
+                           <h4>En bref</h4>
                        </div>
                       <ul>
-                          <li>Posted date : <span>12 Aug 2019</span></li>
-                          <li>Location : <span>New York</span></li>
-                          <li>Vacancy : <span>02</span></li>
-                          <li>Job nature : <span>Full time</span></li>
-                          <li>Salary :  <span>$7,800 yearly</span></li>
-                          <li>Application date : <span>12 Sep 2020</span></li>
-                      </ul>
+      <li>Publié le : <span>{{ (type === 'projet' ? projetDetails?.postDate : offreDetails?.postDate) | date: 'dd/MM/yyyy' }}</span></li>
+      <li>Lieu : <span>{{ type === 'projet' ? projetDetails?.place : (offreDetails?.freelancer?.pays | titlecase) }}</span></li>
+      <li *ngIf="type === 'projet'">Postes : <span>{{ projetDetails?.nombreDePostesVacants }}</span></li>
+      <li>Type : <span>{{ label(type === 'projet' ? projetDetails?.natureDuTravail : offreDetails?.natureDuTravail) }}</span></li>
+      <li>{{ type === 'projet' ? 'Budget' : 'Tarif' }} : <span>{{ type === 'projet' ? projetDetails?.budget + ' $' : offreDetails?.prix_heure + ' $/h' }}</span></li>
+  </ul>
                      <div class="apply-btn2">
-                        <a style="color: white;" (click)="onCreateDemandeRecrutement()" class="btn">Apply Now</a>
+                        <a style="color: white;" (click)="onCreateDemandeRecrutement()" class="btn" style="cursor: pointer">Postuler</a>
                      </div>
                    </div>
                     <div class="post-details4  mb-50">
                         <!-- Small Section Tittle -->
                        <div class="small-section-tittle">
-                           <h4>Company Information</h4>
+                           <h4>{{ type === 'projet' ? 'Entreprise' : 'Freelance' }}</h4>
                        </div>
-                          <span>Colorlib</span>
-                          <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+                          <span>{{ type === 'projet' ? projetDetails?.entreprise?.nomEntreprise : offreDetails?.freelancer?.firstname + ' ' + offreDetails?.freelancer?.lastname }}</span>
                         <ul>
-                            <li>Name: <span>Colorlib </span></li>
-                            <li>Web : <span> colorlib.com</span></li>
-                            <li>Email: <span>carrier.colorlib@gmail.com</span></li>
+                            <li>Contact : <span>{{ type === 'projet' ? projetDetails?.entreprise?.firstname + ' ' + projetDetails?.entreprise?.lastname : offreDetails?.freelancer?.firstname }}</span></li>
+                            <li>Pays : <span>{{ (type === 'projet' ? projetDetails?.entreprise?.pays : offreDetails?.freelancer?.pays) | titlecase }}</span></li>
+                            <li>Email : <span>{{ type === 'projet' ? projetDetails?.entreprise?.email : offreDetails?.freelancer?.email }}</span></li>
                         </ul>
                    </div>
                 </div>
@@ -216,7 +197,7 @@
                          <div class="footer-tittle">
                              <h4>About Us</h4>
                              <div class="footer-pera">
-                                 <p>Heaven frucvitful doesn't cover lesser dvsays appear creeping seasons so behold.</p>
+                                 <p>Plateforme qui relie freelances et entreprises : offres, projets, candidatures, chat et suivi des tâches.</p>
                             </div>
                          </div>
                      </div>
@@ -229,11 +210,9 @@
                             <h4>Contact Info</h4>
                             <ul>
                                 <li>
-                                <p>Address :Your address goes
-                                    here, your demo address.</p>
+                                <p>Tunis, Tunisie</p>
                                 </li>
-                                <li><a href="#">Phone : +8880 44338899</a></li>
-                                <li><a href="#">Email : info@colorlib.com</a></li>
+                                <li><a href="#">contact@example.com</a></li>
                             </ul>
                         </div>
 
@@ -258,7 +237,7 @@
                         <div class="footer-tittle">
                             <h4>Newsletter</h4>
                             <div class="footer-pera footer-pera2">
-                             <p>Heaven fruitful doesn't over lesser in days. Appear creeping.</p>
+                             <p>Recevez les nouvelles offres par e-mail.</p>
                          </div>
                          <!-- Form -->
                          <div class="footer-form" >
@@ -270,7 +249,7 @@
                                      onblur="this.placeholder = ' Email Address '">
                                      <div class="form-icon">
                                          <button type="submit" name="submit" id="newsletter-submit"
-                                         class="email_icon newsletter-submit button-contactForm"><img src="/../assets/img/icon/form.png" alt=""></button>
+                                         class="email_icon newsletter-submit button-contactForm"><img src="assets/img/icon/form.png" alt=""></button>
                                      </div>
                                      <div class="mt-10 info"></div>
                                  </form>
@@ -285,26 +264,26 @@
                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
                       <!-- logo -->
                       <div class="footer-logo mb-20">
-                        <a href="index.html"><img src="/../assets/img/logo/logo2_footer.png" alt=""></a>
+                        <a routerLink="/home"><img src="assets/img/brand/logo-light.svg" style="height:46px;width:auto" alt="Plateforme Freelances"></a>
                       </div>
                    </div>
                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
                     <div class="footer-tittle-bottom">
-                        <span>5000+</span>
-                        <p>Talented Hunter</p>
+                        <span>Offres</span>
+                        <p>de freelances</p>
                     </div>
                    </div>
                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
                         <div class="footer-tittle-bottom">
-                            <span>451</span>
-                            <p>Talented Hunter</p>
+                            <span>Projets</span>
+                            <p>d'entreprises</p>
                         </div>
                    </div>
                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-5">
                         <!-- Footer Bottom Tittle -->
                         <div class="footer-tittle-bottom">
-                            <span>568</span>
-                            <p>Talented Hunter</p>
+                            <span>Chat</span>
+                            <p>et suivi des tâches</p>
                         </div>
                    </div>
            </div>

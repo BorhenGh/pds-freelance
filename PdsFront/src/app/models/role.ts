@@ -1,6 +1,6 @@
 export enum Role {
   FREELANCER= 'FREELANCER',
     
-    Entreprise='Entreprise'
+    Entreprise = 'ENTREPRISE' // must match the backend Role enum
    
   }

@@ -20,7 +20,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css"
     />
-    <script src="/../assets/js/chat.js"></script>
+    <script src="assets/js/chat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.7/js/min/perfect-scrollbar.jquery.min.js"></script>
   </head>
@@ -88,8 +88,8 @@
                             />
                           </a>
                           <div class="pt-4 text-center animate4">
-                            <h6 class="fw-300 mb-1">Quan Albert</h6>
-                            <p class="text-muted">Web Developer</p>
+                            <h6 class="fw-300 mb-1">{{ me?.firstname }} {{ me?.lastname }}</h6>
+                            <p class="text-muted">{{ me?.role === 'Entreprise' ? me?.nomEntreprise : 'Freelance' }}</p>
                             <div class="mt-4">
                               <a
                                 href="#"
@@ -277,7 +277,7 @@
                           <div class="mr-3">
                             <a href="!#">
                               <p class="fw-400 mb-0 text-dark-75">
-                            {{ selectedUser?.firstname || 'Chat User Name' }}  {{ selectedUser?.lastname || '' }}
+                            {{ selectedUser?.firstname || 'Choisissez une conversation' }}  {{ selectedUser?.lastname || '' }}
                               </p>
                             </a>
                           </div>
@@ -491,7 +491,7 @@
       </div>
     </div>
 
-    <script src="/../assets/js/chat.js"></script>
+    <script src="assets/js/chat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.perfect-scrollbar/0.6.7/js/min/perfect-scrollbar.jquery.min.js"></script>
   </body>

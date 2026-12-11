@@ -55,12 +55,12 @@
                                     <div class="user">
                                         <div class="title" *ngFor="let image of dataitem.productImages">
                                             <img [src]="'data:' + image.type + ';base64,' + image.picByte" alt="{{ image.name }}"/>
-                                            <h5>{{dataitem.technologie}}</h5>
-                                            <p>{{dataitem.domaineExpertise}}</p>
+                                            <h5>{{ label(dataitem.technologie) }}</h5>
+                                            <p>{{ label(dataitem.domaineExpertise) }}</p>
                                         </div>
                                         <ul>
                                             
-                                            <li>{{dataitem.statusProjet}}</li>
+                                            <li>{{ label(dataitem.statusProjet) }}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -68,12 +68,11 @@
                                     <div class="event-list-content fix">
                                         <ul data-animation="fadeInUp animated" data-delay=".2s" style="animation-delay: 0.2s;" class="">
                                             <li><i class="fas fa-map-marker-alt"></i> {{dataitem.place}}</li>
-                                            <li><i class="far fa-clock"></i>Publié  {{dataitem.postDate}} </li>
+                                            <li><i class="far fa-clock"></i> Publié le {{ dataitem.postDate | date: 'dd/MM/yyyy' }}</li>
                                         </ul>
                                         <h2>{{dataitem.titre}}</h2>
                                         <p>{{dataitem.description}}</p>
-                                        <a  class="btn mt-20 mr-10"><i class="far fa-ticket-alt"></i>Update</a>
-                                        <a  class="btn mt-20" (click)="supprimer(dataitem.id)">Delete</a>
+                                        <a  class="btn mt-20" (click)="supprimer(dataitem.id)">Supprimer</a>
                                         <div class="crical"></div>
                                     </div>
                                 </div>

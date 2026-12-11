@@ -21,6 +21,8 @@ import { DemandeRealisation } from 'src/app/models/demande-realisation';
   styleUrls: ['./chat.component.scss'],
 })
 export class ChatComponent implements OnInit, OnDestroy ,AfterViewInit {
+  me: any; // logged-in user shown in the chat sidebar
+
   newMessage: string = '';
   showLoader: boolean = false;
   loggedInUser: User | null = null;
@@ -74,6 +76,7 @@ export class ChatComponent implements OnInit, OnDestroy ,AfterViewInit {
     if (userData) {
       const user = JSON.parse(userData);
       this.id_user = user.id;
+      this.me = user;
       this.loadUsers(); 
 
     }

@@ -73,8 +73,8 @@
                               <td  *ngFor="let image of dataitem.productImagess"><img [src]="'data:' + image.type + ';base64,' + image.picByte" alt="{{ image.name }}" class="avatar-sm rounded-circle me-2" /><a href="#" class="text-body">{{dataitem.description}}</a></td>
                                
                             
-                                <td><span class="badge badge-soft-danger mb-0">{{dataitem.domaineExpertise}}</span></td>
-                                <td> <span class="badge badge-soft-primary mb-0">{{dataitem.technologie}}</span></td>
+                                <td><span class="badge badge-soft-danger mb-0">{{ label(dataitem.domaineExpertise) }}</span></td>
+                                <td> <span class="badge badge-soft-primary mb-0">{{ label(dataitem.technologie) }}</span></td>
                                 <td> <span class="badge badge-soft-primary mb-0">{{dataitem.freelancer?.firstname}} {{dataitem.freelancer?.lastname}}</span></td>
                                
                                

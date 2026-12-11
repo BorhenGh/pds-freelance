@@ -1,3 +1,4 @@
+import { label } from 'src/app/models/labels';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -19,6 +20,7 @@ import { AddEditProjetComponent } from './add-edit-projet/add-edit-projet.compon
   styleUrls: ['./projet.component.scss']
 })
 export class ProjetComponent implements OnInit{
+  readonly label = label;
   sideBarOpen = true;
   projets?: Projet[]
   editmode:boolean=false;

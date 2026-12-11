@@ -48,11 +48,8 @@
               "src/assets/css/owl.carousel.min.css",
               "src/assets/css/price_rangs.css",
               "src/assets/css/responsive.css"
-
-
             ],
             "scripts": [
-             
               "src/assets/js/animated.headline.js",
               "src/assets/js/bootstrap.min.js",
               "src/assets/js/contact.js",
@@ -65,7 +62,6 @@
               "src/assets/js/jquery.slicknav.min.js",
               "src/assets/js/jquery.sticky.js",
               "src/assets/js/jquery.validate.min.js",
-
               "src/assets/js/mail-script.js",
               "src/assets/js/main.js",
               "src/assets/js/one-page-nav-min.js",
@@ -75,10 +71,8 @@
               "src/assets/js/price_rangs.js",
               "src/assets/js/slick.min.js",
               "src/assets/js/wow.min.js",
-
               "src/assets/js/vendor/modernizr-3.5.0.min.js",
               "src/assets/js/vendor/jquery-1.12.4.min.js"
-
             ]
           },
           "configurations": {
@@ -104,6 +98,27 @@
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true
+            },
+            "demo": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "100kb"
+                }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -149,10 +164,6 @@
     }
   },
   "cli": {
-<<<<<<< HEAD
     "analytics": "199498fb-be4e-471a-974b-ccc222b15e59"
-=======
-    "analytics": "7f1bd092-c5c0-4c46-981f-640b8ac9f497"
->>>>>>> f79a684db4e4e4e0afdcae79a5bdd4111998ca3b
   }
 }

@@ -19,7 +19,7 @@ export class ProfileFreelancerComponent {
   newPassword: string = '';
   confirmPassword: string = '';
   email: any;
-  user!: User ;
+  user?: User; // undefined until the API answers
   nom: any;
   competences:any=[];
 

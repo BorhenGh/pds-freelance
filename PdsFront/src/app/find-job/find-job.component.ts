@@ -1,3 +1,4 @@
+import { label } from '../models/labels';
 import { Component, OnInit, Renderer2 } from '@angular/core';
 
 import { Offre } from '../models/offre';
@@ -16,6 +17,8 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./find-job.component.scss']
 })
 export class FindJobComponent implements OnInit {
+  readonly label = label; // enum value -> French label in the template
+
 
   currentPage: number = 0;
   offres!: Offre[];
@@ -65,12 +68,13 @@ onFormSubmit(formValue: any) {
     this.getTousLesOffres();
     this.getTousLesProjets();
     this.setType('offre');
+    this.onFormSubmit(this.filtre); // show every offer before any filter is chosen
     }
     setType(type: string) {
       this.filtre.type = type;
     }
   DetailsPage(id: number,type:string): void {
-    this.router.navigate(['/jobDetails', id,this.filtre.type]);
+    this.router.navigate(['/jobDetails', id, type]);
   }
 
   onFreelanceCheckboxChange(event: any): void {

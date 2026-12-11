@@ -24,12 +24,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
   <body> 
-    <!--<img src="../assets/b.png" alt="Logo" class="logo" /> -->
-    <div class="container"> <img src="../assets/login1.jpg" alt="Logo" class="logo" />
+    <!--<img src="assets/b.png" alt="Logo" class="logo" /> -->
+    <div class="container"> <img src="assets/login1.jpg" alt="Logo" class="logo" />
       <input type="checkbox" id="flip" />
       <div class="cover">
         <div class="front">
-          <img src="../assets/login2.jpg" alt=""  />
+          <img src="assets/login2.jpg" alt=""  />
           <div class="text">
         <!---    <span class="text-1"
               >Every new friend is a <br />
@@ -39,7 +39,7 @@
           </div>
         </div>
         <div class="back">
-          <img class="backImg" src="../assets/login3.jpg" alt="" />
+          <img class="backImg" src="assets/login3.jpg" alt="" />
           <div class="text">
            <!---<span class="text-1"
               >Complete miles of journey <br />
@@ -52,7 +52,8 @@
       <div class="forms">
         <div class="form-content">
           <div class="login-form">
-            <div class="title">Login</div>
+            <div class="title">Connexion</div>
+            <p *ngIf="demo" style="font-size:13px;opacity:.8;margin:8px 0 0">Démo : freelance@demo.tn ou entreprise@demo.tn, mot de passe demo1234.</p>
             <form (ngSubmit)="login()">
               <div class="input-boxes">
                 <div class="input-box">
@@ -60,7 +61,7 @@
                   <input
                   [(ngModel)]="loginRequest.email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="Votre e-mail"
                     required
                     id="email"
                     name="email"
@@ -68,22 +69,22 @@
                 </div>
                 <div class="input-box">
                   <i class="fas fa-lock"></i>
-                  <input placeholder="Enter your password"
+                  <input placeholder="Votre mot de passe"
                   type="password" id="password" name="password" [(ngModel)]="loginRequest.password" required
                   />
                 </div>
-                <div class="text"><a>Forgot password?</a></div>
+                
                 <div class="button input-box">
-                  <input type="submit" value="Login" />
+                  <input type="submit" value="Se connecter" />
                 </div>
                 <div class="text sign-up-text">
-                  Don't have an account? <label for="flip">Sigup now</label>
+                  Pas encore de compte ? <label for="flip">Créer un compte</label>
                 </div>
               </div>
             </form>
           </div>
           <div class="signup-form">
-            <div class="title">Signup</div>
+            <div class="title">Inscription</div>
             <form (ngSubmit)="register()">
               <div class="input-boxes">
                 <div class="input-box">
@@ -92,7 +93,7 @@
                   [(ngModel)]="registerRequest.firstname"
                     name="firstname"
                     type="text"
-                    placeholder="Enter your First Name"
+                    placeholder="Prénom"
                     required
                   />
                 </div>
@@ -102,7 +103,7 @@
                   [(ngModel)]="registerRequest.lastname"
                   name="lastname"
                     type="text"
-                    placeholder="Enter your Last name"
+                    placeholder="Nom"
                     required
                   />
                 </div>
@@ -111,7 +112,7 @@
                   <input type="text" 
                   [(ngModel)]="registerRequest.email"
                   name="email"
-                  placeholder="Enter your email" required />
+                  placeholder="Votre e-mail" required />
                 </div>
                 <div class="input-box">
                   <i class="fas fa-lock"></i>
@@ -119,7 +120,7 @@
                     type="password"
                     [(ngModel)]="registerRequest.password"
                        name="password"
-                    placeholder="Enter your password"
+                    placeholder="Votre mot de passe"
                     required
                   />
                 </div>
@@ -132,7 +133,7 @@
                   <input
                   [(ngModel)]="registerRequest.numTel"
                   name="telephone"
-                  placeholder="Enter your phone" required 
+                  placeholder="Téléphone" required 
                     type="number"
                    
                     required
@@ -149,14 +150,14 @@
                            [(ngModel)]="registerRequest.role"
                            name="radioOption"
                            value="FREELANCER" required />
-                    FreeLancer
+                    Freelance
                  
                 
               
                     <input type="radio"
                            [(ngModel)]="registerRequest.role"
                            name="radioOption"
-                           value="Entreprise" required />
+                           value="ENTREPRISE" required />
                     Entreprise
                
                 
@@ -165,7 +166,7 @@
                 </div>
 
 
-                <div class="input-box" *ngIf="registerRequest.role === 'Entreprise'">
+                <div class="input-box" *ngIf="registerRequest.role === 'ENTREPRISE'">
                  
                   <i class="fa fa-building" aria-hidden="true" style='color: blue'></i>
 
@@ -177,14 +178,14 @@
                     required
                   />
                 </div>
-                <div class="input-box" *ngIf="registerRequest.role === 'Entreprise'">
+                <div class="input-box" *ngIf="registerRequest.role === 'ENTREPRISE'">
                  
                   <i class="fa fa-globe" aria-hidden="true" style='color: blue'></i>
 
                   <input
                     [(ngModel)]="registerRequest.siteweb"
                     name="siteweb"
-                    placeholder="Site Web"
+                    placeholder="Site web"
                     type="text"
                     required
                   />
@@ -194,17 +195,17 @@
                 <i class="fa fa-globe" aria-hidden="true"></i>
                 &nbsp; &nbsp; &nbsp; &nbsp;
                 <select class="form-select" aria-label="Default select example" [(ngModel)]="registerRequest.pays" name="pays" required>
-                  <option value="" disabled selected>Select a country</option>
+                  <option value="" disabled selected>Choisir un pays</option>
                   <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
                 </select>
               </div>
                 
               
                 <div class="button input-box">
-                  <input type="submit" value="Sumbit" />
+                  <input type="submit" value="Créer mon compte" />
                 </div>
                 <div class="text sign-up-text">
-                  Already have an account? <label for="flip">Login now</label>
+                  Déjà un compte ? <label for="flip">Se connecter</label>
                 </div>
               </div>
             </form>
