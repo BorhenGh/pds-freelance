@@ -16,7 +16,7 @@ if (environment.demo) {
     for (let i = this.length - 1; i >= 0; i--) { const k = this.key(i); if (k?.startsWith(ns)) del.call(this, k); }
   };
   const badge = document.createElement('div');
-  badge.textContent = 'Démo · données fictives';
+  badge.textContent = 'Démo · projet 2023–2024 · données fictives';
   badge.setAttribute('style', 'position:fixed;right:12px;bottom:12px;z-index:9999;font:600 12px system-ui,sans-serif;padding:6px 10px;border-radius:999px;background:#1f2937;color:#fff;opacity:.85;pointer-events:none');
   document.body.appendChild(badge);
 }
